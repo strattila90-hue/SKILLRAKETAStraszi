@@ -1,0 +1,42 @@
+---
+name: kitelepites
+description: 🧩 SKILL · Kitelepítés egy mondatból: a projektet felismeri, buildeli, kiteszi élesbe (Vercel, Netlify vagy GitHub Pages), majd megnyitja az élő URL-t és ellenőrzi. Használd, ha azt kérik: „tedd ki élesbe”, „deployold”, „kell egy link”, vagy élő URL kell a teszteléshez.
+---
+
+# 🧩 Kitelepítés egy mondatból
+
+A felhasználó egy mondatot mond („tedd ki élesbe”), te a végén **egy működő, ellenőrzött URL-t** adsz vissza.
+
+## 1. Felismerés
+- `package.json` (Next.js, Vite, React, Astro…), `index.html` (statikus), `requirements.txt`/`pyproject.toml` (Python).
+- Van-e már beállítás: `vercel.json`, `.vercel/`, `netlify.toml`, `.github/workflows/*pages*`. Ha van, azt használd, ne hozz létre másikat.
+
+## 2. Célplatform (ha a felhasználó nem mondja)
+| Projekt | Alapértelmezett |
+|---|---|
+| Next.js, szerveroldali kód, API route | **Vercel** |
+| Statikus / Vite / SPA | **Vercel** vagy **Netlify** (ami már be van állítva) |
+| Tisztán statikus HTML, token nincs | **GitHub Pages** (ágról, Actions nélkül – GitHub-kímélő) |
+
+## 3. Előfeltétel: helyi build zöld
+`npm ci && npm run build` (vagy a projekt saját parancsa). Ha helyben nem buildel, nem deployolsz – előbb javítod. A szerveren nem próbálgatunk.
+
+## 4. Kitelepítés
+- **Vercel MCP** (`mcp__vercel__*`), ha elérhető. Különben CLI: `npx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"`.
+- **Netlify**: `npx netlify-cli@latest deploy --prod --dir <build-mappa>` (`NETLIFY_AUTH_TOKEN` környezeti változóból).
+- **GitHub Pages**: a statikus kimenet a `main` (vagy `gh-pages`) ágra, `/docs` vagy gyökér; bekapcsolás egyszer: `gh api -X POST repos/{owner}/{repo}/pages -f "source[branch]=main" -f "source[path]=/"`. URL: `https://{owner}.github.io/{repo}/`.
+- Környezeti változók (pl. Supabase URL, anon kulcs) a platform beállításaiba kerülnek, nem a kódba.
+- Felhős munkamenetben, ha a host vagy a token hiányzik: mondd ki egy sorban, és kérd a környezet hitelesítő-/hálózati eszközével (`request_credential`, `update_environment`), ne a chatben.
+
+## 5. Ellenőrzés – kötelező
+1. `curl -sS -o /dev/null -w "%{http_code}" <URL>` → 200 legyen.
+2. `bongeszo-szemek`: `node scripts/szemek.cjs <URL>` – nincs konzolhiba, nincs bukott kérés, képernyőkép kész.
+3. Ha hibás: nézd a build-logot, javíts, deployolj újra (max. 3 kör), utána szólj.
+
+## Jelentés
+Egy sor: **élő URL**, platform, státuszkód, a `szemek` eredménye (konzolhiba/bukott kérés szám), képernyőkép útvonala.
+
+## Tilos
+- Token, kulcs a kódba, commitba vagy a válaszba.
+- Éles domain, DNS vagy fizetős csomag módosítása kérés nélkül.
+- Más projekt / más csapat Vercel/Netlify projektjének felülírása.
