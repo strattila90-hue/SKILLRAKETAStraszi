@@ -22,13 +22,19 @@ A felhasználó egy mondatot mond („tedd ki élesbe”), te a végén **egy m�
 `npm ci && npm run build` (vagy a projekt saját parancsa). Ha helyben nem buildel, nem deployolsz – előbb javítod. A szerveren nem próbálgatunk.
 
 ## 4. Kitelepítés
-- **Vercel MCP** (`mcp__vercel__*`), ha elérhető. Különben CLI: `npx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"`.
+**Egy paranccsal (ajánlott):** `bash scripts/kitelepit.sh [mappa] [--platform vercel|pages] [--elonezet]`
+→ felismer, helyben buildel, kitelepít, majd ellenőrzi az élő URL-t (HTTP 200 + `szemek.cjs`). Előtte `--proba` kapcsolóval megnézheted, mit tenne. Ha nem tiszta, 1-es kóddal kilép, és kiírja, hol a hiba.
+
+Kézzel, ha a script nem illik a projekthez:
+- **Vercel MCP** (`mcp__vercel__*`), ha be van állítva (`bash scripts/kapcsolatok.sh beallit`, utána `/mcp` → vercel → Authenticate). Különben CLI: `npx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"`.
 - **Netlify**: `npx netlify-cli@latest deploy --prod --dir <build-mappa>` (`NETLIFY_AUTH_TOKEN` környezeti változóból).
 - **GitHub Pages**: a statikus kimenet a `main` (vagy `gh-pages`) ágra, `/docs` vagy gyökér; bekapcsolás egyszer: `gh api -X POST repos/{owner}/{repo}/pages -f "source[branch]=main" -f "source[path]=/"`. URL: `https://{owner}.github.io/{repo}/`.
 - Környezeti változók (pl. Supabase URL, anon kulcs) a platform beállításaiba kerülnek, nem a kódba.
 - Felhős munkamenetben, ha a host vagy a token hiányzik: mondd ki egy sorban, és kérd a környezet hitelesítő-/hálózati eszközével (`request_credential`, `update_environment`), ne a chatben.
 
-## 5. Ellenőrzés – kötelező
+Ha nem megy: `bash scripts/kapcsolatok.sh ellenoriz` megmondja, mi hiányzik (bejelentkezés, token, hálózat).
+
+## 5. Ellenőrzés – kötelező (a `kitelepit.sh` elvégzi)
 1. `curl -sS -o /dev/null -w "%{http_code}" <URL>` → 200 legyen.
 2. `bongeszo-szemek`: `node scripts/szemek.cjs <URL>` – nincs konzolhiba, nincs bukott kérés, képernyőkép kész.
 3. Ha hibás: nézd a build-logot, javíts, deployolj újra (max. 3 kör), utána szólj.

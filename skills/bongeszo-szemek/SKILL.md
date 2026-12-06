@@ -13,7 +13,9 @@ Ne higgy vakon a kódnak: nyisd meg az oldalt, és nézd meg, mit lát a felhasz
    node scripts/szemek.cjs <URL vagy helyi fájl> [kimeneti-mappa]
    ```
    Kimenet: JSON összefoglaló (konzolhibák, bukott kérések, betöltési idők, LCP) + `asztali.png` és `mobil.png`. Kilépési kód 1, ha van konzolhiba, oldalhiba vagy bukott kérés.
-2. **Chrome DevTools MCP** vagy **Playwright MCP** (`mcp/mcp.pelda.json`), ha be van állítva – interaktív lépésekhez (kattintás, űrlap).
+2. **Chrome DevTools MCP** vagy **Playwright MCP** – interaktív lépésekhez (kattintás, űrlap, végigjárás). Beállítás: `bash scripts/kapcsolatok.sh beallit`, ellenőrzés: `bash scripts/kapcsolatok.sh ellenoriz`.
+   - **Chrome DevTools** (`mcp__chrome-devtools__*`): előbb `new_page {url}` – a többi eszköz `pageId`-t kér (a `list_pages` adja). Utána `list_console_messages`, `list_network_requests` (látszik a 404/500), `take_screenshot`, teljesítményhez `performance_start_trace`.
+   - **Playwright** (`mcp__playwright__*`): `browser_navigate {url}`, `browser_console_messages`, `browser_network_requests`, `browser_click`, `browser_type`, `browser_take_screenshot`. A `.playwright-mcp/` mappába ír – ez a `.gitignore`-ba.
 3. Ha a Playwright nincs telepítve: `npm i -D playwright && npx playwright install chromium` (felhős munkamenetben előre telepítve van, ott ne telepítsd újra).
 
 ## Munkamenet

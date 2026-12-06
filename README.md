@@ -11,7 +11,17 @@
 | 4️⃣ | **`bongeszo-szemek`** | szemek a böngészőhöz: konzol, hálózat, képernyőkép (asztali + mobil), teljesítmény |
 | ✅ | **`github-eles`** | önellenőrzés → push → PR → squash merge mainbe, kérdés nélkül, minimális GitHub-terheléssel |
 
+## Gyors kezdés
+```
+bash scripts/kapcsolatok.sh beallit      # Vercel + Chrome DevTools + Playwright (+ Supabase) bekötése
+bash scripts/kapcsolatok.sh ellenoriz    # mi működik, mi hiányzik, és hogyan javítsd
+bash scripts/kitelepit.sh --proba        # mit tenne a kitelepítés
+bash scripts/kitelepit.sh                # build → Vercel → élő URL ellenőrzése
+```
+
 ## Scriptek
+- `scripts/kapcsolatok.sh` – `beallit [--projekt|--globalis] [--web] [--fej-nelkul]` és `ellenoriz`. Titkot nem ír a konfigurációba; a tokeneket a szerverek környezeti változóból olvassák. `--projekt`: commitolható `.mcp.json`; `--web`: a Vercel claude.ai-csatlakozóként (felhős munkamenetben is).
+- `scripts/kitelepit.sh` – `[mappa] [--platform vercel|pages] [--elonezet] [--proba]`: felismerés, helyi build, kitelepítés, HTTP 200 + `szemek.cjs` ellenőrzés.
 - `scripts/szemek.cjs` – `node scripts/szemek.cjs <URL|fájl> [mappa]` → JSON + `asztali.png`, `mobil.png`; kilépési kód 1, ha hiba van. Playwright kell hozzá.
 - `scripts/onellenorzes.sh` – a `github-eles` kapuja: titkok, nagy/generált fájlok, szintaxis, skill-formátum, `lint`/`test`/`build`. GitHub API és CI nélkül, helyben fut.
 - `scripts/skill-check.py` – skill-formátum és -mennyiség ellenőrzése.

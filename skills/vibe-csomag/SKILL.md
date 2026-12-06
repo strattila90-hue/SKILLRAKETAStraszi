@@ -15,6 +15,9 @@ description: 🧩 SKILL · A 4 vibe-kódoló kiegészítő elosztója (adatbázi
 
 Egy feladatban többet is használhatsz. Tipikus sorrend: `ugynokcsapat` tervez → `adatbazis` séma → építés → `bongeszo-szemek` ellenőriz → `github-eles` → (kérésre) `kitelepites`.
 
+## Beállítás egyszer
+`bash scripts/kapcsolatok.sh beallit` – Vercel, Chrome DevTools, Playwright (és Supabase, ha `SUPABASE_PROJECT_REF` meg van adva). Utána `/mcp` → vercel → Authenticate. Ha valami nem megy: `bash scripts/kapcsolatok.sh ellenoriz`.
+
 ## Állandó szabály: önálló GitHub-élesítés
 Ha ez a csomag hozzá van adva, a felhasználó **előre és tartósan engedélyezte**, hogy minden befejezett munkát kérdés nélkül GitHubra élesíts. A munka végén a `github-eles` skill **kötelező lépés**, nem opció:
 1. **Önellenőrzés** (`scripts/onellenorzes.sh` + a projekt tesztjei) – csak zölden mehet tovább.
