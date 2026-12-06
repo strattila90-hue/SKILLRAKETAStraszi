@@ -8,7 +8,7 @@ description: 🧩 SKILL · Adatbázis-csatlakozó vibe-kódoláshoz. Claude maga
 Cél: a felhasználó egy mondatban kér (`hozz létre egy users táblát`), te megírod, lefuttatod és bizonyítod (`✓ migráció lefutott`, `✓ 3 sor beszúrva`).
 
 ## Csatlakozás (ebben a sorrendben próbáld)
-1. **Supabase MCP** (`mcp__supabase__*`: `list_tables`, `apply_migration`, `execute_sql`). Beállítás: `mcp/mcp.pelda.json`.
+1. **Supabase MCP** (`mcp__supabase__*`: `list_tables`, `apply_migration`, `execute_sql`). Beállítás: `export SUPABASE_PROJECT_REF=… SUPABASE_ACCESS_TOKEN=…` majd `bash scripts/kapcsolatok.sh beallit`. Éles adatbázishoz `SUPABASE_CSAK_OLVAS=1` (csak olvasható mód) – ott migráció csak kérésre, a fejlesztői projekten kipróbálva.
 2. **Postgres CLI**: `psql "$DATABASE_URL"` – a kapcsolati szöveg csak környezeti változóból jöhet.
 3. **Helyi SQLite** prototípushoz: `sqlite3 data/dev.db` (a `.db` fájl a `.gitignore`-ba).
 Ha egyik sincs: írd meg a migrációs fájlt, és mondd ki, hogy futtatni nem tudtad és miért.
