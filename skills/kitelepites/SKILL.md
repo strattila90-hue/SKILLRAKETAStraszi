@@ -26,7 +26,7 @@ A felhasználó egy mondatot mond („tedd ki élesbe”), te a végén **egy m�
 → felismer, helyben buildel, kitelepít, majd ellenőrzi az élő URL-t (HTTP 200 + `szemek.cjs`). Előtte `--proba` kapcsolóval megnézheted, mit tenne. Ha nem tiszta, 1-es kóddal kilép, és kiírja, hol a hiba.
 
 Kézzel, ha a script nem illik a projekthez:
-- **Vercel MCP** (`mcp__vercel__*`), ha be van állítva (`bash scripts/kapcsolatok.sh beallit`, utána `/mcp` → vercel → Authenticate). Különben CLI: `npx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"`.
+- **Vercel MCP** (`mcp__vercel__*`), ha be van állítva (`bash scripts/kapcsolatok.sh beallit`, utána `/mcp` → vercel → Authenticate). Különben CLI: `npx vercel@latest deploy --prod --yes` (a token a `VERCEL_TOKEN` környezeti változóból jön, ne add át `--token`-nel, mert a folyamatlistában látszana).
 - **Netlify**: `npx netlify-cli@latest deploy --prod --dir <build-mappa>` (`NETLIFY_AUTH_TOKEN` környezeti változóból).
 - **GitHub Pages**: a statikus kimenet a `main` (vagy `gh-pages`) ágra, `/docs` vagy gyökér; bekapcsolás egyszer: `gh api -X POST repos/{owner}/{repo}/pages -f "source[branch]=main" -f "source[path]=/"`. URL: `https://{owner}.github.io/{repo}/`.
 - Környezeti változók (pl. Supabase URL, anon kulcs) a platform beállításaiba kerülnek, nem a kódba.

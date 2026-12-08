@@ -65,11 +65,11 @@ if [[ $PLATFORM == vercel ]]; then
   TOKENES=0; [[ -n "${VERCEL_TOKEN:-}" ]] && TOKENES=1
   lepes "Kitelepítés: Vercel ($([[ $ELONEZET == 1 ]] && echo előnézet || echo éles))"
   if [[ $PROBA == 1 ]]; then
-    echo "  [próba] futtatnám: npx -y vercel@latest ${ARGS[*]}$([[ $TOKENES == 1 ]] && echo ' --token ***')"
+    echo "  [próba] futtatnám: npx -y vercel@latest ${ARGS[*]}$([[ $TOKENES == 1 ]] && echo ' (token: VERCEL_TOKEN környezeti változóból)')"
     [[ $TOKENES == 0 ]] && echo "  [próba] figyelem: nincs VERCEL_TOKEN – élesben előtte: npx vercel login"
     exit 0
   fi
-  [[ $TOKENES == 1 ]] && ARGS+=(--token "$VERCEL_TOKEN")
+  # A token nem kerül a parancssorba (ps-ben látszana): a Vercel CLI magától olvassa a VERCEL_TOKEN-t.
   KIMENET=$(mktemp)
   npx -y vercel@latest "${ARGS[@]}" >"$KIMENET" 2>"$KIMENET.err" || {
     tail -15 "$KIMENET.err" | grep -v -i token
