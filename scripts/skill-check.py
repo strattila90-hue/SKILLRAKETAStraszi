@@ -27,6 +27,7 @@ for f in files:
     if not name or not desc: errors.append(f"{f}: name/description hiányzik")
     if len(name) > MAX_NAME: errors.append(f"{name}: név > {MAX_NAME} karakter")
     if len(desc) > MAX_DESC: errors.append(f"{name}: leírás {len(desc)} > {MAX_DESC} karakter")
+    if desc[:1] not in "\"'" and re.search(r":(\s|$)|\s#", desc): errors.append(f"{name}: kettőspont vagy # az idézőjel nélküli leírásban, ettől hibás a YAML-fejléc")
     if not desc.startswith(BADGE): warns.append(f"{name}: a leírás nem '{BADGE} · ' jelöléssel kezdődik")
     if lines > WARN_BODY_LINES: warns.append(f"{name}: {lines} soros törzs, vidd külön fájlba a részleteket")
 

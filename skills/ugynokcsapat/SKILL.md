@@ -1,6 +1,6 @@
 ---
 name: ugynokcsapat
-description: 🧩 SKILL · Ügynökcsapat: Claude egyedül helyett csapatként dolgozik – Terv → Specifikáció → Építés → Ellenőrzés → Javítás, subagentekkel. Használd több részből álló funkciónál, új appnál vagy nagyobb refaktornál, amikor egy menetben nem lehet biztonságosan megcsinálni.
+description: 🧩 SKILL · Ügynökcsapat – Claude egyedül helyett csapatként dolgozik – Terv → Specifikáció → Építés → Ellenőrzés → Javítás, subagentekkel. Használd több részből álló funkciónál, új appnál vagy nagyobb refaktornál, amikor egy menetben nem lehet biztonságosan megcsinálni.
 ---
 
 # 🧩 Ügynökcsapat – tervtől a javításig

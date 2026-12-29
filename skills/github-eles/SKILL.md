@@ -1,6 +1,6 @@
 ---
 name: github-eles
-description: 🧩 SKILL · Önálló GitHub-élesítés kérdés nélkül: önellenőrzés, push, Pull Request és merge mainbe, GitHub-kímélő üzemmódban (minimális push, API-hívás és CI-futás). Ha hozzá van adva, minden befejezett kódmunka végén kötelezően fut. Használd minden kész munka végén.
+description: 🧩 SKILL · Önálló GitHub-élesítés kérdés nélkül – önellenőrzés, push, Pull Request és merge mainbe, GitHub-kímélő üzemmódban (minimális push, API-hívás és CI-futás). Ha hozzá van adva, minden befejezett kódmunka végén kötelezően fut. Használd minden kész munka végén.
 ---
 
 # 🧩 GitHub-élesítés – önellenőrzés + önálló PR és merge, kímélő módban
