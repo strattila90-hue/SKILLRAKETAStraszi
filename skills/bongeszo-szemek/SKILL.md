@@ -1,6 +1,6 @@
 ---
 name: bongeszo-szemek
-description: 🧩 SKILL · Szemek a böngészőhöz: Claude megnyitja az oldalt egy valódi böngészőben, és látja a konzolt, a hálózati kéréseket, a teljesítményt, és képernyőképet készít (asztali + mobil). Használd UI-változás után, deploy után, vagy ha „nem működik az oldal”, „nézd meg, jól néz-e ki”.
+description: 🧩 SKILL · Szemek a böngészőhöz – Claude megnyitja az oldalt egy valódi böngészőben, és látja a konzolt, a hálózati kéréseket, a teljesítményt, és képernyőképet készít (asztali + mobil). Használd UI-változás után, deploy után, vagy ha „nem működik az oldal”, „nézd meg, jól néz-e ki”.
 ---
 
 # 🧩 Szemek a böngészőhöz

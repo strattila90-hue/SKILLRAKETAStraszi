@@ -1,6 +1,6 @@
 ---
 name: kitelepites
-description: 🧩 SKILL · Kitelepítés egy mondatból: a projektet felismeri, buildeli, kiteszi élesbe (Vercel, Netlify vagy GitHub Pages), majd megnyitja az élő URL-t és ellenőrzi. Használd, ha azt kérik: „tedd ki élesbe”, „deployold”, „kell egy link”, vagy élő URL kell a teszteléshez.
+description: 🧩 SKILL · Kitelepítés egy mondatból – a projektet felismeri, buildeli, kiteszi élesbe (Vercel, Netlify vagy GitHub Pages), majd megnyitja az élő URL-t és ellenőrzi. Használd, ha azt kérik, hogy „tedd ki élesbe”, „deployold”, „kell egy link”, vagy élő URL kell a teszteléshez.
 ---
 
 # 🧩 Kitelepítés egy mondatból
